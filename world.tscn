@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://0jjyayj2ndr0"]
+
+[ext_resource type="PackedScene" uid="uid://kbw7ltj7npbq" path="res://player.tscn" id="1_f3sb7"]
+[ext_resource type="Texture2D" uid="uid://ci55qu0yj4wvk" path="res://icon.svg" id="2_fj7yv"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_f3sb7"]
+size = Vector2(4, 4)
+
+[node name="World" type="Node2D" unique_id=1193848861]
+
+[node name="RigidBody2D" parent="." unique_id=1928310388 instance=ExtResource("1_f3sb7")]
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=657983212]
+modulate = Color(0, 1, 1, 1)
+z_index = -10
+repeat_size = Vector2(40, 40)
+repeat_times = 100
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1810379882]
+scale = Vector2(10, 10)
+texture = SubResource("PlaceholderTexture2D_f3sb7")
+
+[node name="Icon" type="Sprite2D" parent="Parallax2D" unique_id=516201644]
+position = Vector2(-69, -37)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("2_fj7yv")

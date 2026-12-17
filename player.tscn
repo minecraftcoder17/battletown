@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://kbw7ltj7npbq"]
+
+[ext_resource type="Texture2D" uid="uid://ci55qu0yj4wvk" path="res://icon.svg" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://cma6w3yepfhlw" path="res://player.gd" id="1_onrkg"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_onrkg"]
+size = Vector2(4, 4)
+
+[sub_resource type="Curve" id="Curve_onrkg"]
+_data = [Vector2(0.39864868, 1), 0.0, 0.0, 0, 0, Vector2(0.8040541, 0.8651686), -1.1402891, -1.1402891, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_i3pqv"]
+curve = SubResource("Curve_onrkg")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_i3pqv"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+scale_min = 15.0
+scale_max = 15.0
+alpha_curve = SubResource("CurveTexture_i3pqv")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
+size = Vector2(59, 123)
+
+[node name="RigidBody2D" type="RigidBody2D" unique_id=1928310388]
+gravity_scale = 0.0
+inertia = 100.0
+linear_damp = 4.0
+angular_damp = 10.0
+script = ExtResource("1_onrkg")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1554005429]
+position = Vector2(-1, 61)
+amount = 500
+texture = SubResource("PlaceholderTexture2D_onrkg")
+lifetime = 5.0
+process_material = SubResource("ParticleProcessMaterial_i3pqv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1566923]
+scale = Vector2(0.5, 1)
+texture = ExtResource("1_4flbx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=141843269]
+shape = SubResource("RectangleShape2D_onrkg")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1329276787]
