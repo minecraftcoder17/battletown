@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://58aolgle43x2"]
+
+[ext_resource type="PackedScene" uid="uid://kxtc7e7rljog" path="res://wheel.tscn" id="1_wryjo"]
+[ext_resource type="Script" uid="uid://lnglxs5me3at" path="res://wheel.gd" id="2_ppgu3"]
+[ext_resource type="Texture2D" uid="uid://g5oifsegw6q2" path="res://untitled-pixel-art@5x.png" id="3_x3ve5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wryjo"]
+size = Vector2(95, 22)
+
+[node name="CarRealistic" type="Node2D" unique_id=941174648]
+
+[node name="CarBody" type="RigidBody2D" parent="." unique_id=925818805]
+mass = 0.2
+gravity_scale = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CarBody" unique_id=1601404116]
+position = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_wryjo")
+
+[node name="Camera2D" type="Camera2D" parent="CarBody" unique_id=26261204]
+
+[node name="RigidBody2D2" parent="CarBody" unique_id=1928310388 instance=ExtResource("1_wryjo")]
+position = Vector2(28, 0)
+script = ExtResource("2_ppgu3")
+leftright = 1
+
+[node name="PinJoint2D" type="PinJoint2D" parent="CarBody/RigidBody2D2" unique_id=1605232606]
+node_a = NodePath("../..")
+node_b = NodePath("..")
+
+[node name="RigidBody2D3" parent="CarBody" unique_id=448478465 instance=ExtResource("1_wryjo")]
+position = Vector2(-22, 0)
+script = ExtResource("2_ppgu3")
+leftright = -1
+
+[node name="PinJoint2D" type="PinJoint2D" parent="CarBody/RigidBody2D3" unique_id=2119019298]
+node_a = NodePath("..")
+node_b = NodePath("../..")
+
+[node name="RigidBody2D4" parent="CarBody" unique_id=112364495 instance=ExtResource("1_wryjo")]
+position = Vector2(27, -64)
+script = ExtResource("2_ppgu3")
+leftright = 1
+
+[node name="PinJoint2D" type="PinJoint2D" parent="CarBody/RigidBody2D4" unique_id=1625611390]
+node_a = NodePath("../..")
+node_b = NodePath("..")
+
+[node name="RigidBody2D5" parent="CarBody" unique_id=414751397 instance=ExtResource("1_wryjo")]
+position = Vector2(-23, -64)
+script = ExtResource("2_ppgu3")
+leftright = -1
+
+[node name="PinJoint2D" type="PinJoint2D" parent="CarBody/RigidBody2D5" unique_id=1899302474]
+node_a = NodePath("..")
+node_b = NodePath("../..")
+
+[node name="UntitledPixelArt_5x" type="Sprite2D" parent="CarBody" unique_id=864617521]
+position = Vector2(3, -50)
+texture = ExtResource("3_x3ve5")

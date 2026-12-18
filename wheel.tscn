@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://kxtc7e7rljog"]
+
+[ext_resource type="Script" uid="uid://cma6w3yepfhlw" path="res://player.gd" id="1_e0ure"]
+[ext_resource type="Texture2D" uid="uid://g5oifsegw6q2" path="res://untitled-pixel-art@5x.png" id="2_gwn81"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_onrkg"]
+friction = 0.13
+bounce = 0.58
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_onrkg"]
+size = Vector2(4, 4)
+
+[sub_resource type="Curve" id="Curve_onrkg"]
+_data = [Vector2(0.39864868, 1), 0.0, 0.0, 0, 0, Vector2(0.8040541, 0.8651686), -1.1402891, -1.1402891, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_i3pqv"]
+curve = SubResource("Curve_onrkg")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_i3pqv"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+scale_min = 15.0
+scale_max = 15.0
+alpha_curve = SubResource("CurveTexture_i3pqv")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
+size = Vector2(59, 123)
+
+[node name="RigidBody2D" type="RigidBody2D" unique_id=1928310388]
+physics_material_override = SubResource("PhysicsMaterial_onrkg")
+gravity_scale = 0.0
+linear_damp = 4.0
+angular_damp = 10.0
+script = ExtResource("1_e0ure")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1554005429]
+visible = false
+position = Vector2(-1, 61)
+amount = 500
+texture = SubResource("PlaceholderTexture2D_onrkg")
+lifetime = 5.0
+process_material = SubResource("ParticleProcessMaterial_i3pqv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=141843269]
+shape = SubResource("RectangleShape2D_onrkg")
+disabled = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1329276787]
+
+[node name="UntitledPixelArt_5x" type="Sprite2D" parent="." unique_id=1907500664]
+scale = Vector2(0.21428572, 0.21428569)
+texture = ExtResource("2_gwn81")
